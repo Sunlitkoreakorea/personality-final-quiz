@@ -63,10 +63,21 @@ main .wrap{padding-top:18px;padding-bottom:60px}
 .star{border:0;background:none;padding:2px 4px;font-size:13px;color:var(--sub);border-radius:6px}
 .star.on{color:var(--no);font-weight:600}
 .qs{margin:0 0 10px;font-size:16.5px;line-height:1.7;white-space:pre-line}
+u.neg{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
 .box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:15px}
 .box p{margin:2px 0}
 .box .bl{font-size:12px;color:var(--sub);margin-bottom:2px}
-.opt{display:flex;gap:8px;width:100%;text-align:left;margin:7px 0;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);line-height:1.55}
+.box p.bx{display:flex;gap:8px;align-items:flex-start}
+.box p.bx .t{flex:1}
+.box p.cut .t{text-decoration:line-through;opacity:.4}
+.optrow{display:flex;gap:6px;align-items:stretch;margin:7px 0}
+.opt{flex:1;min-width:0;display:flex;gap:8px;width:100%;text-align:left;margin:0;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);line-height:1.55}
+.opt.cut .t{text-decoration:line-through;opacity:.4}
+.opt.cut .n{opacity:.4}
+.x{flex:0 0 auto;width:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--sub);font-size:15px;line-height:1;padding:0}
+.x:hover{border-color:var(--no-line);color:var(--no)}
+.x[aria-pressed="true"]{background:var(--soft);color:var(--acc);border-color:var(--line)}
+.x.sm{width:30px;height:28px;font-size:13px;border-radius:8px;margin-top:1px}
 .opt:hover:not(:disabled){border-color:var(--acc);background:var(--acc-soft)}
 .opt:disabled{cursor:default}
 .opt .n{flex:0 0 auto;color:var(--sub)}
@@ -154,14 +165,19 @@ function qHTML(mode,id){
   let h='<article class="q" data-id="'+id+'" data-mode="'+mode+'">';
   h+='<div class="qh"><span class="no">'+label+'</span><span class="ty '+q.t+'">'+TY[q.t]+'</span>'+(q.p?'<span>'+esc(q.p)+'</span>':'')+'<span class="sp"></span>';
   h+='<button class="star'+(inWrong(id)?' on':'')+'" data-act="star" aria-pressed="'+inWrong(id)+'">'+(inWrong(id)?'오답 노트에 있음':'오답 노트에 넣기')+'</button></div>';
-  h+='<p class="qs">'+esc(q.s)+'</p>';
-  if(q.box&&q.box.length){h+='<div class="box"><p class="bl">&lt;보기&gt;</p>'+q.box.map(x=>'<p>'+esc(x)+'</p>').join("")+'</div>'}
+  h+='<p class="qs">'+esc(q.s).replace(/(옳지 않은|적절하지 않은|바르지 않은|틀린|아닌)(?= 것)/g,'<u class="neg">$1</u>')+'</p>';
+  if(q.box&&q.box.length){
+    const many=q.box.length>1&&!st;
+    h+='<div class="box"><p class="bl">&lt;보기&gt;</p>'+q.box.map((x,i)=>{const cut=many&&isCut(CUTB,k,i);return '<p class="bx'+(cut?' cut':'')+'"><span class="t">'+esc(x)+'</span>'+(many?xBtn("xb",i,cut,true):'')+'</p>'}).join("")+'</div>';
+  }
   if(q.t==="mc"){
     const ord=order(id,q.o.length);
     ord.forEach((oi,pos)=>{
       let cls="opt";
+      const cut=!st&&isCut(CUT,k,oi);
       if(st){if(oi===q.a)cls+=" ok";else if(oi===st.c)cls+=" no"}
-      h+='<button class="'+cls+'" data-act="opt" data-o="'+oi+'"'+(st?" disabled":"")+'><span class="n">'+NUM[pos]+'</span><span>'+esc(q.o[oi])+'</span></button>';
+      if(cut)cls+=" cut";
+      h+='<div class="optrow"><button class="'+cls+'" data-act="opt" data-o="'+oi+'"'+(st?" disabled":"")+'><span class="n">'+NUM[pos]+'</span><span class="t">'+esc(q.o[oi])+'</span></button>'+(st?'':xBtn("x",oi,cut,false))+'</div>';
     });
     if(st){
       const pos=ord.indexOf(q.a);
@@ -191,6 +207,11 @@ function qHTML(mode,id){
   }
   return h+'</article>';
 }
+const CUT={},CUTB={};
+function isCut(m,k,i){return !!(m[k]&&m[k].has(i))}
+function togCut(m,k,i){if(!m[k])m[k]=new Set();if(m[k].has(i))m[k].delete(i);else m[k].add(i)}
+function clearCut(k){delete CUT[k];delete CUTB[k]}
+function xBtn(act,i,cut,small){return '<button class="x'+(small?' sm':'')+'" data-act="'+act+'" data-'+(act==="x"?"o":"i")+'="'+i+'" aria-pressed="'+cut+'" aria-label="'+(cut?'다시 살리기':'지우기')+'" title="'+(cut?'다시 살리기':'임시로 지우기')+'">'+(cut?'↺':'✕')+'</button>'}
 function tail(mode,id,ok){
   let h='<div class="row"><button class="btn small" data-act="redo">다시 풀기</button>';
   if(mode==="w"&&ok&&inWrong(id))h+='<button class="btn small pri" data-act="unwrong">맞혔어요 · 오답 노트에서 빼기</button>';
@@ -257,19 +278,24 @@ const view=document.getElementById("view");
 view.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const act=b.dataset.act,card=b.closest(".q");
-  if(act==="reset"){const c=CH.find(x=>x.id===TAB);if(!c||!confirm("이 단원의 풀이 기록을 지울까요? 오답 노트는 그대로예요."))return;c.q.forEach(q=>{delete ANS[key("c",q.id)];delete ORD[q.id]});saveAns();render();return}
-  if(act==="wredo"){WRONG.forEach(id=>{delete ANS[key("w",id)];delete ORD[id]});saveAns();render();return}
+  if(act==="reset"){const c=CH.find(x=>x.id===TAB);if(!c||!confirm("이 단원의 풀이 기록을 지울까요? 오답 노트는 그대로예요."))return;c.q.forEach(q=>{delete ANS[key("c",q.id)];delete ORD[q.id];clearCut(key("c",q.id))});saveAns();render();return}
+  if(act==="wredo"){WRONG.forEach(id=>{delete ANS[key("w",id)];delete ORD[id];clearCut(key("w",id))});saveAns();render();return}
   if(act==="wclear"){const keep=WRONG.filter(id=>{const st=ANS[key("w",id)];return !(st&&(st.ok||st.self==="ok"))});if(keep.length===WRONG.length){alert("오답 노트에서 맞힌 문제가 아직 없어요.");return}WRONG=keep;store.set("wrong",WRONG);render();return}
   if(!card)return;
   const id=card.dataset.id,mode=card.dataset.mode,q=QM[id].q,k=key(mode,id);
   if(act==="opt"){
     if(ANS[k])return;
     const oi=+b.dataset.o,ok=oi===q.a;
-    ANS[k]={c:oi,ok:ok};saveAns();if(!ok)addWrong(id);refreshCard(card);
+    ANS[k]={c:oi,ok:ok};saveAns();clearCut(k);if(!ok)addWrong(id);refreshCard(card);
+  }else if(act==="x"||act==="xb"){
+    const i=act==="x"?+b.dataset.o:+b.dataset.i;
+    togCut(act==="x"?CUT:CUTB,k,i);refreshCard(card);
+    const nc=document.querySelector('.q[data-id="'+id+'"][data-mode="'+mode+'"]');
+    const nb=nc&&nc.querySelector('[data-act="'+act+'"][data-'+(act==="x"?"o":"i")+'="'+i+'"]');if(nb)nb.focus();
   }else if(act==="chk"){submitSA(card)}
   else if(act==="show"){ANS[k]={shown:1};saveAns();refreshCard(card)}
   else if(act==="self"){ANS[k]={shown:1,self:b.dataset.v};saveAns();if(b.dataset.v==="weak")addWrong(id);refreshCard(card)}
-  else if(act==="redo"){delete ANS[k];delete ORD[id];saveAns();refreshCard(card)}
+  else if(act==="redo"){delete ANS[k];delete ORD[id];clearCut(k);saveAns();refreshCard(card)}
   else if(act==="unwrong"){delWrong(id);if(TAB==="wrong"){delete ANS[k];saveAns();render()}else refreshCard(card)}
   else if(act==="star"){if(inWrong(id)){delWrong(id);if(TAB==="wrong"){render();return}}else addWrong(id);refreshCard(card)}
 });
