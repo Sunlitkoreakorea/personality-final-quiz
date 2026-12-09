@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>상위 하위 쓰기 연습</title>
+<meta name="claude:search" content="성격심리학 기말 대비용 암기 연습 페이지입니다. 상위 개념(예: 정서 지능 4요소)을 보고 하위 요소를 칸에 직접 써서 채점받고, 힌트로 앞글자를 볼 수 있습니다. 순위와 장으로 거르고 틀린 것만 다시 풀 수 있는 플래시카드 같은 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, the night before an exam: calm, fast, no clutter
+   IDEA a teacher's answer sheet: one question card, numbered blanks, red-pen grading
+   PICTURE the card itself with its blanks, opening ready to type
+   COLOUR white ground, deep teal lead, red pen for wrong, blue for the 앞글자 hint
+   TYPE Noto Sans KR 900 titles + 400 body
+   LAYOUT modest title and filters on top, the card full width under them; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1514);--ink:light-dark(#15191e,#e8eeec);--mut:light-dark(#5c6470,#9aa7a4);--line:light-dark(#d9dee3,#2a3533);--card:light-dark(#f4f8f7,#16201f);--teal:light-dark(#0f766e,#3cc4b4);--tealsoft:light-dark(#dff2ef,#173a36);--red:light-dark(#cf3a2b,#ff7a6b);--redsoft:light-dark(#fde9e6,#3a1c19);--ok:light-dark(#1d7f45,#5fd18f);--oksoft:light-dark(#e3f5ea,#163222);--blue:light-dark(#1f5fbf,#7fb0ff);--warn:light-dark(#9a6a00,#f0c35a);--warnsoft:light-dark(#fff3d6,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:22px max(16px,4vw) 48px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;border-bottom:3px solid var(--teal);padding-bottom:12px}
+h1{margin:0;font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--teal)}
+.sub{margin:6px 0 0;color:var(--mut);font-size:14px}
+.back{color:var(--teal);font-weight:700;text-decoration:none}
+.stats{display:flex;gap:16px;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-size:26px;font-weight:900;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.stat.ok b{color:var(--ok)}.stat.no b{color:var(--red)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.seg{display:flex;border:1.5px solid var(--teal);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--teal);background:transparent;color:var(--teal);font:700 15px/1 inherit;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+select,.btn{font:500 15px/1 inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;cursor:pointer}
+.btn[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--redsoft)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.tag{border-radius:6px;padding:3px 8px;font-weight:700;background:var(--tealsoft);color:var(--teal)}
+.tag.t1{background:var(--red);color:#fff}
+.tag.dim{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:500}
+.pos{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+.q{margin:12px 0 4px;font-size:clamp(21px,3.4vw,27px);font-weight:900;line-height:1.3;letter-spacing:-.01em}
+.need{color:var(--mut);font-size:14px;margin:0 0 14px}
+.fields{display:grid;gap:8px}
+.f{display:flex;align-items:center;gap:8px}
+.f .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--bg);border:1.5px solid var(--line);color:var(--mut)}
+.f label{flex:none;font-size:14px;color:var(--mut);max-width:42%}
+.f input,textarea{flex:1;width:100%;font:16px/1.4 inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+.f.ok input{border-color:var(--ok);background:var(--oksoft)}.f.ok .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.f.no input{border-color:var(--red);background:var(--redsoft);text-decoration:line-through;text-decoration-color:var(--red)}.f.no .n{background:var(--red);border-color:var(--red);color:#fff}
+.f.ord input{border-color:var(--warn);background:var(--warnsoft)}.f.ord .n{background:var(--warn);border-color:var(--warn);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button{font:700 15px/1 inherit;min-height:46px;padding:0 16px;border-radius:10px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.acts .main{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.acts .right{margin-left:auto}
+.hint{margin-top:12px;color:var(--blue);font-weight:900;font-size:20px;letter-spacing:.02em}
+.res{margin-top:16px;border-top:1.5px dashed var(--line);padding-top:14px}
+.verdict{font-weight:900;font-size:20px;margin:0 0 8px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--red)}
+.ans{margin:0;padding-left:22px}
+.ans li{margin:3px 0}
+.ans li.miss{color:var(--red);font-weight:700}
+.ans li.hit::marker{color:var(--ok)}
+.note{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.model{white-space:pre-line;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+.keys{font-size:13px;color:var(--mut);margin-top:10px}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:900;font-size:18px;min-height:44px;display:flex;align-items:center}
+.list{display:grid;gap:6px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;border-bottom:1px solid var(--line);padding:8px 0}
+.row b{font-weight:900}
+.row .a{color:var(--mut);font-size:14px}
+.row .m{color:var(--blue);font-weight:900;font-size:14px}
+.mk{display:inline-block;width:18px;font-weight:900}
+.mk.ok{color:var(--ok)}.mk.no{color:var(--red)}
+.foot{margin-top:18px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){.stats{gap:12px}.stat b{font-size:22px}.f label{max-width:38%}.acts .right{margin-left:0}.seg button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>상위 → <em>하위</em> 쓰기</h1>
+    <p class="sub"><a class="back" href="./">← 기말 문제풀이</a> · 성격과 자기 이해 기말 · 수업에서 강조한 것 위주로 고른 49문제 · 범위 7~12장(11장은 3 정서적 능력만)</p>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat ok"><b id="sOk">0</b><span>맞힘</span></div>
+    <div class="stat no"><b id="sNo">0</b><span>틀림</span></div>
+    <div class="stat"><b id="sLeft">0</b><span>남음</span></div>
+  </div>
+</header>
+<div class="bar"><i id="bar"></i></div>
+
+<div class="ctrl">
+  <div class="seg" role="group" aria-label="순위">
+    <button type="button" data-tier="1" id="tier1">1순위</button>
+    <button type="button" data-tier="2" id="tier2">2순위</button>
+    <button type="button" data-tier="3" id="tier3">3순위</button>
+    <button type="button" data-tier="all" id="tierAll">전체</button>
+  </div>
+  <select id="ch" aria-label="장">
+    <option value="all">모든 장</option><option value="7">7장</option><option value="8">8장</option><option value="9">9장</option><option value="10">10장</option><option value="11">11장 3</option><option value="12">12장</option>
+  </select>
+  <button type="button" class="btn" id="wrongOnly" aria-pressed="false">틀린 것만</button>
+  <button type="button" class="btn" id="shuffle">섞기</button>
+  <button type="button" class="btn" id="reset">기록 지우기</button>
+</div>
+
+<div class="card" id="card"></div>
+
+<details>
+  <summary>답 한눈에 보기 (지금 고른 범위)</summary>
+  <div class="list" id="list"></div>
+</details>
+<p class="foot">하위 요소는 교재 표기입니다. 채점은 핵심 낱말이 들어 있는지로 하니, 뜻이 맞는데 틀렸다고 나오면 '맞은 걸로'를 누르세요. 기록은 이 브라우저에만 남습니다.</p>
+</div>
+
+<script>
+{
+const D=[
+// 1순위: 선생님이 직접 시험을 언급
+{id:'ei4',t:1,ch:'11',tag:'서술형',q:'정서 지능의 4요소 (Mayer 등)',a:[['정서를 정확히 지각','지각'],['정서로 사고를 촉진','촉진','사고'],['정서와 그 메시지를 이해','이해','메시지'],['목표를 위해 정서를 관리','관리']],h:'지·사·이·관',n:'선생님: "서술형을 내기 너무 좋은 요소"'},
+{id:'gross5',t:1,ch:'11',tag:'단답형',q:'Gross의 정서 조절 전략 5가지',a:[['상황 선택','상황선택','선택'],['상황 수정','상황수정','수정'],['주의 배치','주의배치','배치'],['인지 전환','인지전환','전환','재평가'],['반응 조정','반응조정','조정']],h:'선·수·주·인·반',n:'정서 발생 단계: 상황 → 주의 → 평가 → 반응. 선생님: "단답형으로 내기 참 좋은"'},
+{id:'esteem',t:1,ch:'10',tag:'서술형',e:1,q:'왜 자기와 자아는 구분하면서 자기존중감과 자아존중감은 구분하지 않는가?',m:'두 존중감은 self-esteem 한 단어를 다르게 번역한 것이라 같은 개념이다.\n반면 자아(ego, 의식의 중심)와 자기(self, 성격 전체의 중심)는 원어부터 다른 개념이라 구분한다.',k:['self-esteem','번역','ego','self'],n:'선생님: "시험 문제로 물어볼게". 교재에 답이 없어 추론한 답안입니다.'},
+{id:'arch5',t:1,ch:'7',tag:'참/거짓',q:'Jung의 대표 원형 5가지',a:[['그림자','그림자'],['페르소나','페르소나'],['아니마','아니마'],['아니무스','아니무스'],['자기','자기']],h:'그·페·아·아·자',n:'원형 = 선조의 경험이 유전된 것, 태어날 때부터 가짐, 구체적 내용이 없는 그릇. 선생님: "true or false 내기 좋은"'},
+{id:'egoself',t:1,ch:'7',tag:'비교',o:1,q:'Jung: 자아는 ○○의 중심, 자기는 ○○의 중심',l:['자아 =','자기 ='],a:[['의식의 중심','의식'],['성격 전체의 중심','성격전체','전체','성격']],h:'의식 ↔ 성격 전체',n:'자기는 쉽게 의식되지 않고, 부분이자 전체. 업그레이드되면 Freud의 자아(원초아와 초자아 조정)까지 셋 비교.'},
+{id:'rogers6',t:1,ch:'8',tag:'옳은/틀린',q:'Rogers 성격 변화의 6가지 조건',a:[['치료자와 내담자의 심리적 접촉','접촉'],['내담자는 불일치 상태','불일치'],['치료자는 일치(진솔성) 상태','일치','진솔'],['무조건적 긍정적 존중','무조건','존중'],['공감적 이해','공감'],['내담자가 존중과 공감을 지각','지각']],h:'접·불·일·존·공·지',n:'함정: \'긍정적\' = 수용 · 진솔성 ≠ 느낀 걸 다 말하기 · 내담자가 지각 못 하면 변화 없음.'},
+{id:'rep',t:1,ch:'9',tag:'판정',e:1,q:'Kelly의 역할 구성개념 목록 검사에서 유사극과 대조극을 가르는 기준은?',m:'세 사람 중 두 사람이 공유하는 특성 = 유사극(유사 구성개념)\n나머지 한 사람의 특성 = 대조극(대조 구성개념)\n착한 특성/나쁜 특성으로 가르면 틀린다.',k:['두 사람','공유','유사','대조'],n:'선생님: "그런 이유를 시험지에 쓴다면 틀릴 것"'},
+// 2순위
+{id:'fj3',t:2,ch:'7',q:'정신분석(Freud)과 분석심리학(Jung)의 차이 3가지',a:[['무의식의 구조·내용','무의식'],['꿈·증상의 의미','꿈','증상'],['정신을 부분으로 환원할 수 있는가','환원','부분']],h:'무·꿈·환'},
+{id:'dream2',t:2,ch:'7',o:1,q:'꿈 분석: Freud vs Jung 차이 2가지',l:['방법','해석'],a:[['자유 연상 vs 확충','확충'],['결정론적 vs 건설적','건설']],h:'자유→확충, 결정→건설'},
+{id:'adler4',t:2,ch:'7',q:'Adler 개인심리학의 인간관 4가지',a:[['목표를 향해 나아가는 존재','목표'],['사회적 존재','사회'],['의식이 무의식보다 중요','의식'],['통합적 존재(총체주의)','통합','총체','분리']],h:'목·사·의·통'},
+{id:'birth4',t:2,ch:'7',q:'Adler의 출생 순위 4가지 (한 줄 특징도)',a:[['첫째: 동생이 태어나면 박탈감','첫째','첫'],['둘째·중간: 비교에 시달림','둘째','중간'],['막내: 관심 많고 규율 느슨','막내'],['외동: 왕위를 잃은 적 없음, 자기중심적','외동']],h:'첫·둘·막·외',n:'경직되게 해석하지 말 것.'},
+{id:'adtx3',t:2,ch:'7',q:'Adler의 치료 기법 3가지',a:[['스프에 침 뱉기','스프','침뱉'],['자신을 포착하기','포착'],['마치 ~인 것처럼 행동하기','마치','처럼']],h:'침·포착·마치',n:'치료자의 역할 = 격려.'},
+{id:'sdt3',t:2,ch:'8',q:'자기결정 이론(Deci와 Ryan)의 기본적 욕구 3가지',a:[['유능성','유능'],['관계성','관계'],['자율성','자율']],h:'유·관·자'},
+{id:'maslow5',t:2,ch:'8',o:1,q:'Maslow 욕구 위계 5단계 (아래부터)',a:[['생리적 욕구','생리'],['안전 욕구','안전'],['애정 및 소속 욕구','애정','소속'],['존중 욕구','존중'],['자기실현 욕구','실현']],h:'생·안·애·존·자',n:'하위 4단계 = 결핍 욕구, 자기실현 = 성장 욕구.'},
+{id:'schwartz4',t:2,ch:'8',q:'Schwartz 가치의 4영역',a:[['변화에 대한 개방성','개방'],['보존(보호)','보존','보호'],['자기강화','강화'],['자기초월','초월']],h:'개·보·강·초',n:'10가치: 쾌락주의·자극 추구·자기주도 / 안전·동조·전통 / 성취·권력 / 자비심·보편주의'},
+{id:'se4',t:2,ch:'9',q:'자기효능감의 4가지 원천 (Bandura)',a:[['수행 성공 경험','수행','성공'],['대리 경험','대리'],['언어적 설득','설득'],['정서적 각성','각성']],h:'수·대·언·정'},
+{id:'caps5',t:2,ch:'9',q:'Mischel 인지-정서 성격 체계의 5단위',a:[['부호화','부호'],['기대와 신념','기대','신념'],['정동','정동'],['목표와 가치','목표','가치'],['역량과 자기조절 계획','역량','자기조절','조절']],h:'부·기·정·목·역'},
+{id:'obs4',t:2,ch:'9',o:1,q:'Bandura 관찰 학습의 4과정 (순서)',a:[['주의 과정','주의'],['파지 과정','파지'],['재현 과정','재현'],['동기 과정','동기']],h:'주·파·재·동',n:'3단계는 \'재생\'이 아니라 \'재현\'.'},
+{id:'me3',t:2,ch:'10',q:'James: 대상으로서의 자기(Me)의 3가지',a:[['물질적 자기','물질'],['사회적 자기','사회'],['정신적 자기','정신']],h:'물·사·정',n:'I = 인식하는 주체, Me = 인식되는 대상.'},
+{id:'erik8',t:2,ch:'10',o:1,q:'Erikson 심리사회적 발달 8단계 (순서, "A 대 B")',a:[['신뢰 대 불신','신뢰'],['자율성 대 수치심','자율','수치'],['주도성 대 죄책감','주도','죄책'],['근면성 대 열등감','근면','열등'],['정체성 대 역할 혼란','정체','역할'],['친밀감 대 고립','친밀','고립'],['생산성 대 침체','생산','침체'],['통합 대 절망','통합','절망']],h:'신·자·주·근·정·친·생·통'},
+{id:'story6',t:2,ch:'10',q:'McAdams 서사 정체성의 기본 원리 6가지',a:[['인간은 자기에 관해 이야기한다(이야기꾼)','이야기꾼','이야기한다','자기에관해'],['이야기는 삶을 통합한다','통합'],['다른 사람과 이야기를 나눈다','나눈','나눔','공유'],['이야기는 시간에 따라 변한다','시간','변'],['이야기는 문화적 텍스트다','문화'],['어떤 이야기는 다른 이야기보다 더 낫다','나은','낫']],h:'이·통·나·변·문·낫',n:'통합 2가지 = 공시적(지금 여기) vs 통시적(시간에 걸쳐).'},
+{id:'coh4',t:2,ch:'10',o:1,q:'이야기의 일관성 4가지 (발달 순서)',a:[['시간적 일관성','시간'],['전기적 일관성','전기'],['인과적 일관성','인과'],['주제적 일관성','주제']],h:'시·전·인·주'},
+{id:'layer3',t:2,ch:'10',o:1,q:'McAdams 성격의 3층 모형',a:[['성향적 특질','특질','성향'],['특징적 적응','적응'],['서사 정체성(삶의 이야기)','서사','이야기']],h:'특·적·서'},
+{id:'job5',t:2,ch:'12',q:'Hackman과 Oldham의 핵심 직무 특성 5가지',a:[['기술 다양성','다양'],['기술 정체성','정체'],['기술 중요성','중요'],['자율성','자율'],['피드백','피드백']],h:'다·정·중·자·피',n:'→ 심리 상태 3: 직무의 의미감 · 결과에 대한 책임감 · 결과에 대한 지식'},
+{id:'cse4',t:2,ch:'12',q:'핵심 자기평가 4가지',a:[['자기존중감','존중','자존'],['일반화된 자기효능감','효능'],['내적 통제 소재','통제'],['정서적 안정성','안정']],h:'존·효·통·안',n:'수업에서는 2번째를 "자기존중감"으로 말했지만 교재는 자기효능감.'},
+{id:'sasb3',t:2,ch:'12',q:'SASB(Benjamin)의 세 원형 판',a:[['타인에게 가하는 행동','가하는','가함'],['타인에 대한 반응','반응'],['자신과의 관계','자신과','자기와']],h:'가하는·반응·자신',n:'자신과의 관계 = 내사(introject). 선생님: "되게 중요"'},
+{id:'att4',t:2,ch:'12',q:'Bartholomew와 Horowitz의 성인 애착 4유형',a:[['안정형 (자기+, 타인+)','안정'],['집착형 (자기−, 타인+)','집착'],['거부형 (자기+, 타인−)','거부'],['공포형 (자기−, 타인−)','공포']],h:'안·집·거·공'},
+{id:'love3',t:2,ch:'12',q:'Sternberg 사랑의 삼각형 3요소',a:[['친밀감 (정서적)','친밀'],['열정 (생리적)','열정'],['헌신 (인지적)','헌신']],h:'친·열·헌'},
+// 3순위
+{id:'unc2',t:3,ch:'7',q:'Jung의 무의식 2종류',a:[['개인 무의식','개인'],['집단 무의식','집단']],h:'개 → 콤플렉스 / 집 → 원형',n:'콤플렉스 = 핵요소 + 끌려온 심리적 내용.'},
+{id:'func4',t:3,ch:'7',q:'Jung의 심리적 기능 4가지',a:[['사고','사고'],['감정','감정'],['감각','감각'],['직관','직관']],h:'사·감 / 감·직',n:'합리적(판단 수반) = 사고·감정, 비합리적 = 감각·직관. 지향성 2 × 기능 4 = 8유형.'},
+{id:'life4',t:3,ch:'7',q:'Adler의 생활 양식 4유형',a:[['지배형','지배'],['의존형','의존'],['회피형','회피'],['사회적 공헌형','공헌']],h:'지·의·회 / 공헌',n:'기준 = 사회적 관심(지배·의존·회피는 낮음).'},
+{id:'little4',t:3,ch:'8',o:1,q:'Little 개인적 프로젝트의 진행 단계 (순서)',a:[['시작','시작'],['계획','계획'],['실행','실행'],['종료','종료']],h:'시·계·실·종'},
+{id:'dweck3',t:3,ch:'8',o:1,q:'Dweck: 증진 이론을 가진 사람의 반응 스타일 · 목표 · 마인드셋',l:['반응 스타일','목표','마인드셋'],a:[['숙달 지향 스타일','숙달'],['학습 목표','학습'],['성장 마인드셋','성장']],h:'숙·학·성',n:'실체 이론은 반대: 무력감 스타일 · 수행 목표 · 고정 마인드셋.'},
+{id:'sct6',t:3,ch:'9',q:'Bandura 사회인지 이론의 핵심 개념 6가지',a:[['상호 결정주의','상호'],['관찰 학습','관찰'],['강화','강화'],['행동 실행력','실행'],['기대','기대'],['자기효능감','효능']],h:'상·관·강·실·기·효'},
+{id:'kelly3',t:3,ch:'9',q:'Kelly: 구성개념 체계가 경직될 때 겪는 정서 3가지',a:[['불안','불안'],['두려움','두려'],['위협','위협']],h:'불·두·위',n:'치료 = 고정 역할 치료(새로운 관점을 체험).'},
+{id:'mischel5',t:3,ch:'9',q:'Mischel(1973) 성격에 영향을 미치는 인지적 요인 5가지',a:[['인지적·행동적 구성 능력','구성'],['부호화 방략','부호'],['행동-결과·자극-결과 기대','기대'],['자극의 주관적 가치','가치'],['자기조절 체계 및 계획','조절','계획']],h:'구·부·기·가·자',n:'수업에서 key term으로 짚음.'},
+{id:'src3',t:3,ch:'10',q:'자기존중감 형성의 원천 3가지',a:[['정서적 경험','정서'],['자기신념(자기관)','신념','자기관'],['해석틀 요인','해석']],h:'정·신·해'},
+{id:'frame3',t:3,ch:'10',q:'해석틀 요인 3가지',a:[['상대적 중요성','중요'],['자기관에 대한 확신','확신'],['자기-이상 불일치','불일치','이상']],h:'중·확·불'},
+{id:'higgins2',t:3,ch:'10',o:1,q:'Higgins: 불일치가 낳는 정서',l:['이상적 자기와 불일치 →','의무적 자기와 불일치 →'],a:[['슬픔·실망·불만족','슬픔','실망','불만족'],['불안·걱정·초조','불안','걱정','초조']],h:'이상 → 슬픔 / 의무 → 불안',n:'이상적 자기 = 강화 경험, 의무적 자기 = 처벌 경험.'},
+{id:'epstein2',t:3,ch:'10',q:'Epstein 인지-경험적 자기 이론의 두 체계',a:[['합리적 체계','합리'],['경험적 체계','경험']],h:'합리 / 경험'},
+{id:'eicrit3',t:3,ch:'11',q:'정서 지능 개념에 대한 비판 3가지',a:[['주로 자기보고로 측정','자기보고','측정'],['EQ 점수 산출 방식·타당도가 모호','eq','점수','타당'],['IQ처럼 점수화하면 편견','편견']],h:'보고·점수·편견'},
+{id:'kmw3',t:3,ch:'11',q:'부정 정서 표현이 유익한 과정 3가지 (Kennedy-Moore와 Watson)',a:[['고통에 대한 고통을 줄임','고통'],['새로운 통찰을 촉진','통찰'],['대인관계를 원하는 방향으로 변화','대인','관계']],h:'고통·통찰·관계'},
+{id:'maladapt4',t:3,ch:'11',q:'부적응적 정서 조절 전략 4가지',a:[['반추','반추'],['파국화','파국'],['회피','회피'],['억제','억제']],h:'반·파·회·억',n:'적응적 전략 2 = 인지적 재평가 · 수용.'},
+{id:'engage3',t:3,ch:'12',q:'직무 몰입을 높이는 3요인 (Rich 등)',a:[['가치 적합성','가치','적합'],['지각된 기관 지원','기관','지원'],['핵심 자기평가','핵심','자기평가']],h:'가·기·핵'},
+{id:'sull2',t:3,ch:'12',q:'Sullivan이 중시한 두 욕구',a:[['만족 욕구','만족'],['안전 욕구','안전']],h:'만족 / 안전',n:'성격 = 반복적인 대인관계 상황의 비교적 영속적인 패턴.'},
+{id:'hazan3',t:3,ch:'12',q:'Hazan과 Shaver: 성인의 사랑을 이루는 세 체계',a:[['애착 체계','애착'],['돌봄 체계','돌봄'],['생식 체계','생식']],h:'애·돌·생'},
+{id:'holland6',t:3,ch:'12',q:'Holland의 흥미 유형 6가지',a:[['현실형','현실'],['탐구형','탐구'],['예술형','예술'],['사회형','사회'],['기업형','기업'],['관습형','관습']],h:'현·탐·예·사·기·관',n:'이 부분은 수업에서 강조했는지 확인하지 못했어요.'},
+{id:'herz2',t:3,ch:'12',o:1,q:'Herzberg 2요인 이론의 두 요인',l:['만족을 높이는','불만족을 줄이는'],a:[['동기 요인','동기'],['위생 요인','위생']],h:'동기 / 위생'},
+{id:'carson4',t:3,ch:'12',o:1,q:'Carson의 상보적 행동 쌍',l:['자기를 강화하는 ↔','이끄는 ↔','양육하는 ↔','비판적인 ↔'],a:[['자기를 지우는','지우'],['유순한','유순'],['협력하는','협력'],['의심하는','의심']],h:'지우는·유순·협력·의심'}
+];
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('shp:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('shp:'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[\s·•,.\/()\[\]{}~\-–—"'’“”:;!?<>→↔=+*]/g,'');
+let res=store.get('res',{});
+let f=Object.assign({tier:'1',ch:'all',wrong:false},store.get('f',{}));
+let order=null,idx=0,graded=false,showHint=false,showAns=false;
+function pool(){let p=D.filter(x=>(f.tier==='all'||String(x.t)===f.tier)&&(f.ch==='all'||x.ch===f.ch)&&(!f.wrong||res[x.id]==='no'));if(order)p.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));return p}
+function best(v,ans){const n=norm(v);let b=0;for(const k of ans){const kn=norm(k);if(kn&&n.includes(kn)&&kn.length>b)b=kn.length}return b}
+function grade(it,vals){const used=new Set(),st=vals.map(()=>'no');
+ if(it.o){vals.forEach((v,i)=>{if(v.trim()&&best(v,it.a[i])){st[i]='ok';used.add(i)}});vals.forEach((v,i)=>{if(st[i]==='ok'||!v.trim())return;let bj=-1,bl=0;it.a.forEach((a,j)=>{if(used.has(j))return;const l=best(v,a);if(l>bl){bl=l;bj=j}});if(bj>=0){st[i]='ord';used.add(bj)}})}
+ else{vals.forEach((v,i)=>{if(!v.trim())return;let bj=-1,bl=0;it.a.forEach((a,j)=>{if(used.has(j))return;const l=best(v,a);if(l>bl){bl=l;bj=j}});if(bj>=0){st[i]='ok';used.add(bj)}})}
+ return{st,used}}
+function stats(){const p=D.filter(x=>(f.tier==='all'||String(x.t)===f.tier)&&(f.ch==='all'||x.ch===f.ch));let ok=0,no=0;p.forEach(x=>{if(res[x.id]==='ok')ok++;else if(res[x.id]==='no')no++});$('#sOk').textContent=ok;$('#sNo').textContent=no;$('#sLeft').textContent=p.length-ok-no;$('#bar').style.width=(p.length?Math.round(ok/p.length*100):0)+'%'}
+function tierName(t){return t===1?'1순위 · 시험 언급':t+'순위'}
+function render(){
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tier===f.tier)));
+ $('#ch').value=f.ch;$('#wrongOnly').setAttribute('aria-pressed',String(f.wrong));
+ const p=pool();stats();renderList();
+ const c=$('#card');
+ if(!p.length){c.innerHTML='<p class="empty">'+(f.wrong?'틀린 문제가 없어요. 다른 범위를 골라 보세요.':'이 범위에는 문제가 없어요.')+'</p>';return}
+ if(idx>=p.length)idx=0;
+ const it=p[idx];graded=false;showHint=false;showAns=false;
+ const prev=res[it.id];
+ let h='<div class="tags"><span class="tag'+(it.t===1?' t1':'')+'">'+tierName(it.t)+'</span><span class="tag dim">'+(it.ch==='11'?'11장 3':it.ch+'장')+'</span>'+(it.tag?'<span class="tag dim">'+esc(it.tag)+'</span>':'')+(prev?'<span class="tag dim">지난번 '+(prev==='ok'?'맞힘':'틀림')+'</span>':'')+'<span class="pos">'+(idx+1)+' / '+p.length+'</span></div>';
+ h+='<p class="q">'+esc(it.q)+'</p>';
+ if(it.e){h+='<p class="need">설명형 · 직접 써 보고 모범답안과 비교하세요</p><textarea id="essay" aria-label="답안"></textarea>'}
+ else{h+='<p class="need">하위 '+it.a.length+'개'+(it.o?' · 순서대로':' · 순서 상관없음')+'</p><div class="fields">'+it.a.map((a,i)=>'<div class="f" id="f'+i+'"><span class="n">'+(i+1)+'</span>'+(it.l?'<label for="in'+i+'">'+esc(it.l[i])+'</label>':'')+'<input id="in'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+(i+1)+'번째"></div>').join('')+'</div>'}
+ h+='<div class="acts"><button type="button" class="main" id="go">'+(it.e?'모범답안 보기':'채점')+'</button>'+(it.h?'<button type="button" id="hintBtn">힌트</button>':'')+(it.e?'':'<button type="button" id="peek">정답 보기</button>')+'<button type="button" class="right" id="prevBtn">이전</button><button type="button" id="next">다음 →</button></div><div id="hintBox"></div><div id="out"></div>';
+ c.innerHTML=h;
+ const first=c.querySelector('input,textarea');if(first&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#card,.ctrl')===null&&window.innerWidth>700)first.focus({preventScroll:true});
+ $('#go').onclick=()=>check(it);
+ if(it.h)$('#hintBtn').onclick=()=>{showHint=!showHint;$('#hintBox').innerHTML=showHint?'<p class="hint">'+esc(it.h)+'</p>':''};
+ if(!it.e)$('#peek').onclick=()=>{showAns=true;check(it,true)};
+ $('#next').onclick=()=>move(1);$('#prevBtn').onclick=()=>move(-1);
+ c.querySelectorAll('input').forEach((inp,i,all)=>inp.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();if(graded){move(1);return}if(i<all.length-1)all[i+1].focus();else check(it)}));
+}
+function check(it,peek){
+ const out=$('#out');
+ if(it.e){const v=$('#essay').value.trim();const nv=norm(v);const hit=it.k.filter(k=>nv.includes(norm(k)));
+  out.innerHTML='<div class="res"><p class="model">'+esc(it.m)+'</p>'+(v?'<p class="keys">핵심어 '+hit.length+' / '+it.k.length+' 포함: '+it.k.map(k=>(hit.includes(k)?'✓ ':'· ')+esc(k)).join('  ')+'</p>':'')+(it.n?'<p class="note">'+esc(it.n)+'</p>':'')+'<div class="acts"><button type="button" class="main" id="selfOk">맞았어</button><button type="button" id="selfNo">틀렸어</button></div></div>';
+  $('#selfOk').onclick=()=>{mark(it,'ok');move(1)};$('#selfNo').onclick=()=>{mark(it,'no');move(1)};graded=true;return}
+ const ins=[...document.querySelectorAll('#card input')];const vals=ins.map(x=>x.value);
+ const {st,used}=grade(it,vals);
+ ins.forEach((x,i)=>{const fd=$('#f'+i);fd.classList.remove('ok','no','ord');if(vals[i].trim())fd.classList.add(st[i])});
+ const all=st.filter(s=>s==='ok').length===it.a.length;
+ const ok=!peek&&all;
+ out.innerHTML='<div class="res"><p class="verdict '+(ok?'ok':'no')+'">'+(peek?'정답':ok?'다 맞았어요':'맞힌 것 '+st.filter(s=>s==='ok').length+' / '+it.a.length+(st.includes('ord')?' · 노란 칸은 순서만 틀림':''))+'</p><ol class="ans">'+it.a.map((a,j)=>'<li class="'+(used.has(j)?'hit':'miss')+'">'+esc(a[0])+'</li>').join('')+'</ol>'+(it.n?'<p class="note">'+esc(it.n)+'</p>':'')+(peek||ok?'':'<div class="acts"><button type="button" id="override">맞은 걸로</button></div>')+'</div>';
+ mark(it,ok?'ok':'no');graded=true;
+ const ov=$('#override');if(ov)ov.onclick=()=>{mark(it,'ok');ov.disabled=true;ov.textContent='맞은 걸로 바꿨어요'};
+}
+function mark(it,v){res[it.id]=v;store.set('res',res);stats();renderList()}
+function move(d){const p=pool();if(!p.length)return;idx=(idx+d+p.length)%p.length;render();const c=$('#card');if(c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})}
+function renderList(){const p=pool();$('#list').innerHTML=p.map(x=>'<div class="row"><b><span class="mk '+(res[x.id]||'')+'">'+(res[x.id]==='ok'?'✓':res[x.id]==='no'?'✗':'')+'</span>'+esc(x.q)+'</b><span class="a">'+(x.e?esc(x.m).replace(/\n/g,' '):x.a.map(a=>esc(a[0])).join(' · '))+'</span>'+(x.h?'<span class="m">'+esc(x.h)+'</span>':'')+'</div>').join('')}
+function setF(k,v){f[k]=v;store.set('f',f);order=null;idx=0;render()}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setF('tier',b.dataset.tier));
+$('#ch').onchange=e=>setF('ch',e.target.value);
+$('#wrongOnly').onclick=()=>setF('wrong',!f.wrong);
+$('#shuffle').onclick=()=>{const ids=pool().map(x=>x.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}order=ids;idx=0;render()};
+let armed=false;$('#reset').onclick=()=>{const b=$('#reset');if(!armed){armed=true;b.textContent='한 번 더 누르면 지워요';setTimeout(()=>{armed=false;b.textContent='기록 지우기'},3000);return}armed=false;b.textContent='기록 지우기';res={};store.set('res',res);render()};
+render();
+}
+</script>
+</body>
+</html>
